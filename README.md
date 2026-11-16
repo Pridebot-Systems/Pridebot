@@ -81,3 +81,9 @@ _Pridebot © 2023-2026 - Celebrating diversity, one server at a time_
 [![Website](https://img.shields.io/badge/Website-pridebot.xyz-blue)](https://pridebot.xyz)
 
 </div>
+
+### Perspective endpoint
+
+Optional `PERSPECTIVE_API_URL` sets the full comments:analyze URL. Unset or
+empty keeps Google. Use a trusted service and its own key: the endpoint receives
+your comment text and configured key. Re-tune thresholds for a different model.

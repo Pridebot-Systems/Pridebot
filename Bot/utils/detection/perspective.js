@@ -2,7 +2,9 @@ require("dotenv").config();
 const { perspectiveAPIKEY } = require("../../../environment");
 
 async function scanText(text) {
-  const url = `https://commentanalyzer.googleapis.com/v1alpha1/comments:analyze?key=${perspectiveAPIKEY}`;
+  const url = new URL(process.env.PERSPECTIVE_API_URL ||
+    "https://commentanalyzer.googleapis.com/v1alpha1/comments:analyze");
+  url.searchParams.set("key", perspectiveAPIKEY);
   const body = JSON.stringify({
     comment: { text },
     requestedAttributes: { TOXICITY: {}, INSULT: {} },
