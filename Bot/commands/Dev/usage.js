@@ -54,6 +54,8 @@ const CATEGORIES = {
   ],
 };
 
+const CATEGORY_ORDER = [...Object.keys(CATEGORIES), "Other"];
+
 module.exports = {
   data: new SlashCommandBuilder()
     .setName("usage")
@@ -86,7 +88,7 @@ module.exports = {
 
     const categorizedUsages = {};
 
-    for (const category of Object.keys(CATEGORIES)) {
+    for (const category of CATEGORY_ORDER) {
       categorizedUsages[category] = [];
     }
 
@@ -103,9 +105,9 @@ module.exports = {
       )
       .setTimestamp();
 
-    for (const category of Object.keys(CATEGORIES)) {
+    for (const category of CATEGORY_ORDER) {
       const categoryCommands = categorizedUsages[category];
-      if (categoryCommands.length === 0) return;
+      if (categoryCommands.length === 0) continue;
 
       const categoryTotal = categoryCommands.reduce(
         (acc, cmd) => acc + cmd.count,

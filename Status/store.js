@@ -32,12 +32,12 @@ function load(file) {
   } catch (err) {
     if (err.code !== "ENOENT")
       console.error(`[STATUS] Cannot read ${file}:`, err.message);
-    return { ...EMPTY_STATE };
+    return structuredClone(EMPTY_STATE);
   }
 
   try {
     const data = JSON.parse(raw);
-    if (data.version === VERSION) return { ...EMPTY_STATE, ...data };
+    if (data.version === VERSION) return { ...structuredClone(EMPTY_STATE), ...data };
     console.warn(`[STATUS] ${file} has version ${data.version}, expected ${VERSION}`);
   } catch (err) {
     console.error(`[STATUS] ${file} is not valid JSON:`, err.message);
@@ -51,7 +51,7 @@ function load(file) {
   } catch (err) {
     console.error(`[STATUS] Could not move ${file} aside:`, err.message);
   }
-  return { ...EMPTY_STATE };
+  return structuredClone(EMPTY_STATE);
 }
 
 function save(file, state) {
