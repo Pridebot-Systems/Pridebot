@@ -13,7 +13,7 @@
 
 ## Introduction
 
-Pridebot, developed by [Sdriver1](https://sdriver1.me), is a multi-function LGBTQIA+ themed Discord application that makes information and acceptance accessible to more users. The bot is in 18k+ servers reaching 1.2M+ users, and has been used over 3M+ times. Features range from a profile system where users can express their identities in an organized way, avatar editors to rep your flag, education about identities, and supportive resources for mental health or coming out, to fun little minigames to mess with your friends.
+Pridebot, developed by [Sdriver1](https://sdriver1.me), is a multi-function LGBTQIA+ themed Discord application that makes information and acceptance accessible to more users. The bot is in 19k+ servers reaching 1.3M+ users, and has been used over 3M+ times. Features range from a profile system where users can express their identities in an organized way, avatar editors to rep your flag, education about identities, and supportive resources for mental health or coming out, to fun little minigames to mess with your friends.
 
 ## Features
 
