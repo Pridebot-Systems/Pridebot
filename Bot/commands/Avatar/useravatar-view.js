@@ -112,8 +112,8 @@ module.exports = {
       });
     }));
 
-    collector.on("end", async () => {
-      await interaction.editReply({
+    collector.on("end", () =>
+      interaction.editReply({
         components: [
           new ActionRowBuilder().addComponents(
             new ButtonBuilder()
@@ -128,7 +128,7 @@ module.exports = {
               .setDisabled(true)
           ),
         ],
-      });
-    });
+      }).catch(() => {}),
+    );
   },
 };
