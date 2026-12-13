@@ -2,6 +2,7 @@ const { SlashCommandBuilder, EmbedBuilder } = require("discord.js");
 const commandLogging = require("../../utils/logging/commandlog");
 const { loadTranslations } = require("../../../Shared/locales");
 const chalk = require("chalk");
+const MAX_PRONOUN_LENGTH = 32;
 
 const {
   containsDisallowedContent,
@@ -16,24 +17,28 @@ module.exports = {
       option
         .setName("subject")
         .setDescription("Subject pronoun (e.g., he, she, they)")
+        .setMaxLength(MAX_PRONOUN_LENGTH)
         .setRequired(true)
     )
     .addStringOption((option) =>
       option
         .setName("object")
         .setDescription("Object pronoun (e.g., him, her, them)")
+        .setMaxLength(MAX_PRONOUN_LENGTH)
         .setRequired(true)
     )
     .addStringOption((option) =>
       option
         .setName("possessive")
         .setDescription("Possessive pronoun (e.g., his, her, their)")
+        .setMaxLength(MAX_PRONOUN_LENGTH)
         .setRequired(true)
     )
     .addStringOption((option) =>
       option
         .setName("possessive_adjective")
         .setDescription("Possessive adjective (e.g., his, hers, theirs)")
+        .setMaxLength(MAX_PRONOUN_LENGTH)
         .setRequired(true)
     )
     .addStringOption((option) =>
@@ -42,6 +47,7 @@ module.exports = {
         .setDescription(
           "Reflexive pronoun (e.g., himself, herself, themselves)"
         )
+        .setMaxLength(MAX_PRONOUN_LENGTH)
         .setRequired(true)
     )
     .addBooleanOption((option) =>
@@ -60,6 +66,17 @@ module.exports = {
       "possessive_adjective"
     );
     const reflexive = interaction.options.getString("reflexive");
+
+    if (
+      [subject, object, possessiveDeterminer, possessivePronoun, reflexive].some(
+        (v) => v && v.length > MAX_PRONOUN_LENGTH
+      )
+    ) {
+      return interaction.reply({
+        content: t.error_too_long.replace("{{max}}", MAX_PRONOUN_LENGTH),
+        ephemeral: true,
+      });
+    }
 
     const username = interaction.user.username;
     const scoreupdate = await scanText(

@@ -7,5 +7,6 @@
   "field_full_set_value": "**Subject Pronoun** - {{subject}}\n**Object Pronoun** - {{object}}\n**Possessive Determiner** - {{possessive_det}}\n**Possessive Pronoun** - {{possessive_pro}}\n**Reflexive Pronoun** - {{reflexive}}",
   "error_disallowed": "The preferred name contains disallowed content.",
   "error_toxic": "One or more of your test have been flagged for high toxicity or insult.",
-  "error_analyzing": "There was an error analyzing your message. Please try again."
+  "error_analyzing": "There was an error analyzing your message. Please try again.",
+  "error_too_long": "Each pronoun can be at most {{max}} characters."
 }
