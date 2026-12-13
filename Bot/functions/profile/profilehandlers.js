@@ -30,7 +30,12 @@ const Profile = require("../../../DB/models/profileSchema");
 const IDLists = require("../../../DB/models/idSchema");
 const UserCommandUsage = require("../../../DB/models/userCommandUsageSchema");
 
-const { badgeMap, combineIdentity } = require("./profilehelper");
+const {
+  badgeMap,
+  combineIdentity,
+  resolveIdentity,
+  invalidIdentityMessage,
+} = require("./profilehelper");
 const { checkAndShowProfileFeedbackSurvey } = require("./profileSurveyHandler");
 const { checkProfileText } = require("../../utils/detection/profileModeration");
 const { CHANNELS } = require("../../../Shared/constants/brand");
@@ -362,6 +367,11 @@ async function handleUpdate(interaction, client) {
     });
   }
 
+  const identityError = invalidIdentityMessage(interaction);
+  if (identityError) {
+    return interaction.reply({ content: identityError, ephemeral: true });
+  }
+
   const updates = collectUpdateFields(interaction);
   updates.username = interaction.user.username;
   const originalProfile = await Profile.findOne({
@@ -425,6 +435,11 @@ async function handleSetup(interaction, client) {
       content: "Invalid pronoun page link.",
       ephemeral: true,
     });
+  }
+
+  const identityError = invalidIdentityMessage(interaction);
+  if (identityError) {
+    return interaction.reply({ content: identityError, ephemeral: true });
   }
 
   const profileData = collectSetupFields(interaction);
@@ -601,20 +616,20 @@ function collectUpdateFields(interaction) {
     data.age = interaction.options.getInteger("age");
   if (interaction.options.getString("bio"))
     data.bio = interaction.options.getString("bio");
-  if (interaction.options.getString("sexuality"))
-    data.sexuality = interaction.options.getString("sexuality");
+  const identity = (name) =>
+    resolveIdentity(name, interaction.options.getString(name));
+  if (identity("sexuality")) data.sexuality = identity("sexuality");
   if (interaction.options.getString("romantic"))
     data.romanticOrientation = interaction.options.getString("romantic");
-  if (interaction.options.getString("gender"))
-    data.gender = interaction.options.getString("gender");
+  if (identity("gender")) data.gender = identity("gender");
   if (interaction.options.getString("pronouns"))
     data.pronouns = interaction.options.getString("pronouns");
-  if (interaction.options.getString("other_sexuality") !== null) {
-    const val = interaction.options.getString("other_sexuality");
+  if (identity("other_sexuality")) {
+    const val = identity("other_sexuality");
     data.otherSexuality = val === "clear" ? "" : val;
   }
-  if (interaction.options.getString("other_gender") !== null) {
-    const val = interaction.options.getString("other_gender");
+  if (identity("other_gender")) {
+    const val = identity("other_gender");
     data.otherGender = val === "clear" ? "" : val;
   }
   if (interaction.options.getString("other_pronouns") !== null) {
@@ -628,24 +643,22 @@ function collectUpdateFields(interaction) {
 }
 
 function collectSetupFields(interaction) {
+  const identity = (name) =>
+    resolveIdentity(name, interaction.options.getString(name)) || "";
   return {
     userId: interaction.user.id,
     username: interaction.user.username,
     preferredName: interaction.options.getString("preferredname") || "",
     age: interaction.options.getInteger("age"),
     bio: interaction.options.getString("bio") || "",
-    sexuality: interaction.options.getString("sexuality") || "",
+    sexuality: identity("sexuality"),
     romanticOrientation: interaction.options.getString("romantic") || "",
-    gender: interaction.options.getString("gender") || "",
+    gender: identity("gender"),
     pronouns: interaction.options.getString("pronouns") || "",
     otherSexuality:
-      interaction.options.getString("other_sexuality") === "clear"
-        ? ""
-        : interaction.options.getString("other_sexuality") || "",
+      identity("other_sexuality") === "clear" ? "" : identity("other_sexuality"),
     otherGender:
-      interaction.options.getString("other_gender") === "clear"
-        ? ""
-        : interaction.options.getString("other_gender") || "",
+      identity("other_gender") === "clear" ? "" : identity("other_gender"),
     otherPronouns:
       interaction.options.getString("other_pronouns") === "clear"
         ? ""

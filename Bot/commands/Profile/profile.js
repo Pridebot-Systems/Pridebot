@@ -3,11 +3,11 @@ const { SlashCommandBuilder } = require("discord.js");
 const idLists = require("../../../DB/models/idSchema");
 
 const {
-  sexualityChoices,
   romanticChoices,
-  genderChoices,
   pronounChoices,
   stringOptionWithChoices,
+  autocompleteOption,
+  searchIdentity,
 } = require("../../functions/profile/profilehelper");
 const {
   handleDisplay,
@@ -58,11 +58,7 @@ module.exports = {
             .setRequired(false)
         )
         .addStringOption(
-          stringOptionWithChoices(
-            "sexuality",
-            "Your sexual orientation",
-            sexualityChoices
-          )
+          autocompleteOption("sexuality", "Your sexual orientation")
         )
         .addStringOption(
           stringOptionWithChoices(
@@ -71,25 +67,14 @@ module.exports = {
             romanticChoices
           )
         )
-        .addStringOption(
-          stringOptionWithChoices("gender", "Your gender", genderChoices)
-        )
+        .addStringOption(autocompleteOption("gender", "Your gender"))
         .addStringOption(
           stringOptionWithChoices("pronouns", "Your pronouns", pronounChoices)
         )
         .addStringOption(
-          stringOptionWithChoices(
-            "other_sexuality",
-            "Another sexual orientation",
-            [...sexualityChoices, { name: "Clear", value: "clear" }]
-          )
+          autocompleteOption("other_sexuality", "Another sexual orientation")
         )
-        .addStringOption(
-          stringOptionWithChoices("other_gender", "Another gender", [
-            ...genderChoices,
-            { name: "Clear", value: "clear" },
-          ])
-        )
+        .addStringOption(autocompleteOption("other_gender", "Another gender"))
         .addStringOption(
           stringOptionWithChoices(
             "other_pronouns",
@@ -138,11 +123,9 @@ module.exports = {
             .setRequired(false)
         )
         .addStringOption(
-          stringOptionWithChoices(
+          autocompleteOption(
             "sexuality",
-            "Your sexual orientation | If you have multiple, there are more options in /profile update",
-            sexualityChoices,
-            false
+            "Your sexual orientation | If you have multiple, there are more options in /profile update"
           )
         )
         .addStringOption(
@@ -154,11 +137,9 @@ module.exports = {
           )
         )
         .addStringOption(
-          stringOptionWithChoices(
+          autocompleteOption(
             "gender",
-            "Your gender | If you identify with multiple genders, there are more options in /profile update",
-            genderChoices,
-            false
+            "Your gender | If you identify with multiple genders, there are more options in /profile update"
           )
         )
         .addStringOption((option) =>
@@ -220,6 +201,11 @@ module.exports = {
             .setRequired(false)
         )
     ),
+
+  async autocomplete(interaction) {
+    const focused = interaction.options.getFocused(true);
+    await interaction.respond(searchIdentity(focused.name, focused.value));
+  },
 
   async execute(interaction, client) {
     const subcommand = interaction.options.getSubcommand();

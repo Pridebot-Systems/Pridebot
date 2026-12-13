@@ -67,6 +67,110 @@
     {
       "name": "Other",
       "value": "Other"
+    },
+    {
+      "name": "Abrosexual",
+      "value": "Abrosexual"
+    },
+    {
+      "name": "Aceflux",
+      "value": "Aceflux"
+    },
+    {
+      "name": "Acespec",
+      "value": "Acespec"
+    },
+    {
+      "name": "Aegosexual",
+      "value": "Aegosexual"
+    },
+    {
+      "name": "Alloace",
+      "value": "Alloace"
+    },
+    {
+      "name": "Almondsexual",
+      "value": "Almondsexual"
+    },
+    {
+      "name": "Androsexual",
+      "value": "Androsexual"
+    },
+    {
+      "name": "Aroace",
+      "value": "Aroace"
+    },
+    {
+      "name": "Aurorian",
+      "value": "Aurorian"
+    },
+    {
+      "name": "Berrisexual",
+      "value": "Berrisexual"
+    },
+    {
+      "name": "Bicurious",
+      "value": "Bicurious"
+    },
+    {
+      "name": "Cupiosexual",
+      "value": "Cupiosexual"
+    },
+    {
+      "name": "Faesari",
+      "value": "Faesari"
+    },
+    {
+      "name": "Graysexual",
+      "value": "Graysexual"
+    },
+    {
+      "name": "Gynesexual",
+      "value": "Gynesexual"
+    },
+    {
+      "name": "Litharoace",
+      "value": "Litharoace"
+    },
+    {
+      "name": "Lithosexual",
+      "value": "Lithosexual"
+    },
+    {
+      "name": "Lunarian",
+      "value": "Lunarian"
+    },
+    {
+      "name": "Neptunic",
+      "value": "Neptunic"
+    },
+    {
+      "name": "Quoisexual",
+      "value": "Quoisexual"
+    },
+    {
+      "name": "Sapphillean",
+      "value": "Sapphillean"
+    },
+    {
+      "name": "Singularian",
+      "value": "Singularian"
+    },
+    {
+      "name": "Solarian",
+      "value": "Solarian"
+    },
+    {
+      "name": "Spacialian",
+      "value": "Spacialian"
+    },
+    {
+      "name": "Stellarian",
+      "value": "Stellarian"
+    },
+    {
+      "name": "Uranic",
+      "value": "Uranic"
     }
   ],
   "romantic": [
@@ -109,6 +213,54 @@
     {
       "name": "Other",
       "value": "Other"
+    },
+    {
+      "name": "Aegoromantic",
+      "value": "Aegoromantic"
+    },
+    {
+      "name": "Aplatonic",
+      "value": "Aplatonic"
+    },
+    {
+      "name": "Aroace",
+      "value": "Aroace"
+    },
+    {
+      "name": "Aroallo",
+      "value": "Aroallo"
+    },
+    {
+      "name": "Aroflux",
+      "value": "Aroflux"
+    },
+    {
+      "name": "Arospec",
+      "value": "Arospec"
+    },
+    {
+      "name": "Cupioromantic",
+      "value": "Cupioromantic"
+    },
+    {
+      "name": "Grayromantic",
+      "value": "Grayromantic"
+    },
+    {
+      "name": "Litharoace",
+      "value": "Litharoace"
+    },
+    {
+      "name": "Lithromantic",
+      "value": "Lithromantic"
+    },
+    {
+      "name": "Queerplatonic",
+      "value": "Queerplatonic"
+    },
+    {
+      "name": "Quoiromantic",
+      "value": "Quoiromantic"
     }
   ],
   "gender": [
@@ -195,6 +347,98 @@
     {
       "name": "Other",
       "value": "Other"
+    },
+    {
+      "name": "Agenderboy",
+      "value": "Agenderboy"
+    },
+    {
+      "name": "Agendergirl",
+      "value": "Agendergirl"
+    },
+    {
+      "name": "Agenderflux",
+      "value": "Agenderflux"
+    },
+    {
+      "name": "Apagender",
+      "value": "Apagender"
+    },
+    {
+      "name": "Boyflux",
+      "value": "Boyflux"
+    },
+    {
+      "name": "Boyspike",
+      "value": "Boyspike"
+    },
+    {
+      "name": "Catgender",
+      "value": "Catgender"
+    },
+    {
+      "name": "Demigender",
+      "value": "Demigender"
+    },
+    {
+      "name": "Genderfae",
+      "value": "Genderfae"
+    },
+    {
+      "name": "Gendervoid",
+      "value": "Gendervoid"
+    },
+    {
+      "name": "Girlflux",
+      "value": "Girlflux"
+    },
+    {
+      "name": "Graygender",
+      "value": "Graygender"
+    },
+    {
+      "name": "Lesboy",
+      "value": "Lesboy"
+    },
+    {
+      "name": "Libramasculine",
+      "value": "Libramasculine"
+    },
+    {
+      "name": "Maverique",
+      "value": "Maverique"
+    },
+    {
+      "name": "Multigender",
+      "value": "Multigender"
+    },
+    {
+      "name": "Neutrois",
+      "value": "Neutrois"
+    },
+    {
+      "name": "Omnigender",
+      "value": "Omnigender"
+    },
+    {
+      "name": "Paraboy",
+      "value": "Paraboy"
+    },
+    {
+      "name": "Paragender",
+      "value": "Paragender"
+    },
+    {
+      "name": "Paragirl",
+      "value": "Paragirl"
+    },
+    {
+      "name": "Polygender",
+      "value": "Polygender"
+    },
+    {
+      "name": "Transneutral",
+      "value": "Transneutral"
     }
   ],
   "pronouns": [
