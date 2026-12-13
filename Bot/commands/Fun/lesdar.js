@@ -1,5 +1,6 @@
 const { SlashCommandBuilder, EmbedBuilder } = require("discord.js");
 const commandLogging = require("../../utils/logging/commandlog");
+const { editReplyEmbed } = require("../../utils/editReplyEmbed");
 const darlogging = require("../../utils/logging/darlog");
 const { loadTranslations } = require("../../../Shared/locales");
 const {
@@ -58,11 +59,7 @@ module.exports = {
       .setColor(0xff00ae)
       .setFooter({ text: t.footer });
 
-    try {
-      await interaction.editReply({ embeds: [embed] }); // Edit the deferred reply
-    } catch (error) {
-      console.error("Error sending response:", error);
-    }
+    await editReplyEmbed(interaction, embed);
 
     await commandLogging(client, interaction);
     await darlogging(client, "Lesdar", userName, meter, userid);
